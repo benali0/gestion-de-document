@@ -1,0 +1,98 @@
+@page
+@model gestion_de_document.Pages.Admin.AcademicYearsModel
+@{
+    ViewData["Title"] = "Années académiques";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <h2><i class="fas fa-calendar-alt me-2"></i>Années académiques</h2>
+    <button class="btn btn-academic" data-bs-toggle="modal" data-bs-target="#addModal">
+        <i class="fas fa-plus me-2"></i>Ajouter
+    </button>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success"><i class="fas fa-check-circle me-2"></i>@TempData["Success"]</div>
+}
+
+<div class="content-card">
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Libellé</th>
+                    <th>Début</th>
+                    <th>Fin</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ay in Model.Years)
+                {
+                    <tr>
+                        <td>@ay.Id</td>
+                        <td>@ay.Label</td>
+                        <td>@ay.StartDate.ToString("dd/MM/yyyy")</td>
+                        <td>@ay.EndDate.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            @if (ay.IsCurrent)
+                            {
+                                <span class="badge-approved"><i class="fas fa-star me-1"></i>Année en cours</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Inactive</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!ay.IsCurrent)
+                            {
+                                <form method="post" asp-page-handler="SetCurrent" class="d-inline">
+                                    <input type="hidden" name="id" value="@ay.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-check me-1"></i>Définir comme courante
+                                    </button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add Modal -->
+<div class="modal fade" id="addModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-page-handler="Add">
+                <div class="modal-header bg-academic text-white">
+                    <h5 class="modal-title">Ajouter une année académique</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Libellé (ex: 2025-2026)</label>
+                        <input name="Label" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date de début</label>
+                        <input name="StartDate" type="date" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date de fin</label>
+                        <input name="EndDate" type="date" class="form-control" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-academic">Ajouter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

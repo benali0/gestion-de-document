@@ -1,0 +1,151 @@
+@page
+@model gestion_de_document.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <h2><i class="fas fa-tachometer-alt me-2"></i>Tableau de bord</h2>
+    <p class="text-muted mb-0">Bienvenue, @Model.CurrentUser?.Prenom @Model.CurrentUser?.Nom</p>
+</div>
+
+<!-- Stats -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card card-total">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-number text-academic">@Model.TotalRequests</div>
+                    <div class="stat-label text-muted">Total demandes</div>
+                </div>
+                <i class="fas fa-file-alt stat-icon text-academic"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card card-pending">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-number text-warning">@Model.PendingRequests</div>
+                    <div class="stat-label text-muted">En attente</div>
+                </div>
+                <i class="fas fa-clock stat-icon text-warning"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card card-approved">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-number text-success">@Model.ApprovedRequests</div>
+                    <div class="stat-label text-muted">Validées</div>
+                </div>
+                <i class="fas fa-check-circle stat-icon text-success"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card card-rejected">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-number text-danger">@Model.RejectedRequests</div>
+                    <div class="stat-label text-muted">Refusées</div>
+                </div>
+                <i class="fas fa-times-circle stat-icon text-danger"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="content-card">
+            <h5 class="text-academic mb-3"><i class="fas fa-bolt me-2"></i>Actions rapides</h5>
+            <a href="/Requests/Create" class="btn btn-academic me-2 mb-2">
+                <i class="fas fa-plus-circle me-2"></i>Nouvelle demande
+            </a>
+            <a href="/Requests/MyRequests" class="btn btn-outline-academic me-2 mb-2">
+                <i class="fas fa-list me-2"></i>Voir mes demandes
+            </a>
+            <a href="/Account/Profile" class="btn btn-outline-secondary mb-2">
+                <i class="fas fa-user-cog me-2"></i>Mon profil
+            </a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="content-card">
+            <h5 class="text-academic mb-3"><i class="fas fa-info-circle me-2"></i>Informations</h5>
+            <p class="mb-1"><strong>Rôle :</strong> @(Model.CurrentUser?.Role == UserRole.Student ? "Étudiant" : "Enseignant")</p>
+            @if (Model.CurrentUser?.Role == UserRole.Student)
+            {
+                <p class="mb-1"><strong>Matricule :</strong> @(Model.CurrentUser?.Matricule ?? "Non renseigné")</p>
+                <p class="mb-1"><strong>Classe :</strong> @(Model.CurrentUser?.Classe ?? "Non renseigné")</p>
+            }
+            else
+            {
+                <p class="mb-1"><strong>Grade :</strong> @(Model.CurrentUser?.Grade ?? "Non renseigné")</p>
+            }
+            <p class="mb-0"><strong>Département :</strong> @(Model.CurrentUser?.Departement?.Name ?? "Non renseigné")</p>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Requests -->
+<div class="content-card">
+    <h5 class="text-academic mb-3"><i class="fas fa-history me-2"></i>Demandes récentes</h5>
+    @if (Model.RecentRequests.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-custom">
+                <thead>
+                    <tr>
+                        <th>Document</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var req in Model.RecentRequests)
+                    {
+                        <tr>
+                            <td>@req.DocumentType.Name</td>
+                            <td>@req.DateRequest.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                @if (req.Status == RequestStatus.Pending)
+                                {
+                                    <span class="badge-pending"><i class="fas fa-clock me-1"></i>En attente</span>
+                                }
+                                else if (req.Status == RequestStatus.Approved)
+                                {
+                                    <span class="badge-approved"><i class="fas fa-check me-1"></i>Validé</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-rejected"><i class="fas fa-times me-1"></i>Refusé</span>
+                                }
+                            </td>
+                            <td>
+                                @if (req.Status == RequestStatus.Approved && req.GeneratedFilePath != null)
+                                {
+                                    <a href="@req.GeneratedFilePath" class="btn btn-sm btn-success" target="_blank">
+                                        <i class="fas fa-download me-1"></i>Télécharger
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <p>Aucune demande pour le moment.</p>
+            <a href="/Requests/Create" class="btn btn-academic">Faire une demande</a>
+        </div>
+    }
+</div>

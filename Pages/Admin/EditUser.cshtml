@@ -1,0 +1,92 @@
+@page
+@model gestion_de_document.Pages.Admin.EditUserModel
+@{
+    ViewData["Title"] = "Modifier l'utilisateur";
+}
+
+<div class="page-header">
+    <h2><i class="fas fa-user-edit me-2"></i>Modifier l'utilisateur</h2>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger"><i class="fas fa-exclamation-circle me-2"></i>@Model.ErrorMessage</div>
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="content-card">
+            <form method="post">
+                <input type="hidden" asp-for="Input.Id" />
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nom</label>
+                        <input asp-for="Input.Nom" class="form-control" />
+                        <span asp-validation-for="Input.Nom" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Prénom</label>
+                        <input asp-for="Input.Prenom" class="form-control" />
+                        <span asp-validation-for="Input.Prenom" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input asp-for="Input.Email" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Rôle</label>
+                    <select asp-for="Input.Role" class="form-select">
+                        <option value="Student">Étudiant</option>
+                        <option value="Teacher">Enseignant</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Matricule</label>
+                        <input asp-for="Input.Matricule" class="form-control" />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Classe</label>
+                        <input asp-for="Input.Classe" class="form-control" />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Grade</label>
+                        <input asp-for="Input.Grade" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Département</label>
+                    <select asp-for="Input.DepartementId" class="form-select"
+                            asp-items="@(new SelectList(Model.Departements, "Id", "Name"))">
+                        <option value="">-- Sélectionner --</option>
+                    </select>
+                </div>
+
+                <hr />
+                <div class="mb-3">
+                    <label class="form-label">Nouveau mot de passe (laisser vide pour ne pas changer)</label>
+                    <input asp-for="Input.NewPassword" type="password" class="form-control" />
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-academic">
+                        <i class="fas fa-save me-2"></i>Enregistrer
+                    </button>
+                    <a href="/Admin/Users" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Retour
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

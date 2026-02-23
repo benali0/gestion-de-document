@@ -1,0 +1,68 @@
+@page
+@model gestion_de_document.Pages.Requests.CreateModel
+@{
+    ViewData["Title"] = "Nouvelle demande";
+}
+
+<div class="page-header">
+    <h2><i class="fas fa-plus-circle me-2"></i>Demander un document</h2>
+    <p class="text-muted mb-0">Sélectionnez le type de document souhaité</p>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        <i class="fas fa-exclamation-circle me-2"></i>@TempData["Error"]
+    </div>
+}
+
+<form method="post">
+    <div class="row">
+        @foreach (var docType in Model.DocumentTypes)
+        {
+            <div class="col-md-4 col-lg-3 mb-3">
+                <label class="doc-type-card d-block" id="card-@docType.Id">
+                    <input type="radio" name="DocumentTypeId" value="@docType.Id" class="d-none doc-radio" />
+                    <i class="fas fa-file-alt d-block"></i>
+                    <span class="doc-name">@docType.Name</span>
+                </label>
+            </div>
+        }
+    </div>
+
+    @if (Model.DocumentTypes.Any())
+    {
+        <div class="mt-3">
+            <button type="submit" class="btn btn-academic btn-lg">
+                <i class="fas fa-paper-plane me-2"></i>Soumettre la demande
+            </button>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <i class="fas fa-folder-open"></i>
+            <p>Aucun type de document disponible pour votre rôle.</p>
+        </div>
+    }
+</form>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.doc-radio').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                document.querySelectorAll('.doc-type-card').forEach(function (card) {
+                    card.classList.remove('selected');
+                });
+                this.closest('.doc-type-card').classList.add('selected');
+            });
+        });
+    </script>
+}
