@@ -1,4 +1,3 @@
-@page
 @model gestion_de_document.Pages.Admin.RequestsModel
 @{
     ViewData["Title"] = "Gestion des demandes";
@@ -25,8 +24,8 @@
             <select asp-for="StatusFilter" class="form-select">
                 <option value="">Tous</option>
                 <option value="Pending">En attente</option>
-                <option value="Approved">Validé</option>
-                <option value="Rejected">Refusé</option>
+                <option value="Approved">Validï¿½</option>
+                <option value="Rejected">Refusï¿½</option>
             </select>
         </div>
         <div class="col-md-3">
@@ -45,7 +44,7 @@
             <tr>
                 <th>#</th>
                 <th>Demandeur</th>
-                <th>Rôle</th>
+                <th>Rï¿½le</th>
                 <th>Document</th>
                 <th>Date</th>
                 <th>Statut</th>
@@ -60,7 +59,7 @@
                     <td>@req.User.Prenom @req.User.Nom</td>
                     <td>
                         <span class="badge @(req.User.Role == UserRole.Student ? "bg-primary" : "bg-info")">
-                            @(req.User.Role == UserRole.Student ? "Étudiant" : "Enseignant")
+                            @(req.User.Role == UserRole.Student ? "ï¿½tudiant" : "Enseignant")
                         </span>
                     </td>
                     <td>@req.DocumentType.Name</td>
@@ -72,11 +71,11 @@
                         }
                         else if (req.Status == RequestStatus.Approved)
                         {
-                            <span class="badge-approved"><i class="fas fa-check me-1"></i>Validé</span>
+                            <span class="badge-approved"><i class="fas fa-check me-1"></i>Validï¿½</span>
                         }
                         else
                         {
-                            <span class="badge-rejected"><i class="fas fa-times me-1"></i>Refusé</span>
+                            <span class="badge-rejected"><i class="fas fa-times me-1"></i>Refusï¿½</span>
                         }
                     </td>
                     <td>

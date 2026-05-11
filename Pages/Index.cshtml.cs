@@ -9,9 +9,9 @@ public class IndexModel : PageModel
     public IActionResult OnGet()
     {
         if (User.Identity?.IsAuthenticated != true)
-            return RedirectToPage("/Account/Login");
+            return Redirect("/Account/Login");
 
         var role = User.FindFirst(ClaimTypes.Role)?.Value;
-        return role == "Admin" ? RedirectToPage("/Admin/Dashboard") : RedirectToPage("/Dashboard");
+        return role == "Admin" ? Redirect("/Admin/Dashboard") : Redirect("/Dashboard");
     }
 }

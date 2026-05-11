@@ -18,6 +18,7 @@ public class AccountController : Controller
         _context = context;
     }
 
+    // GET: /Account/Login
     [HttpGet]
     public IActionResult Login()
     {
@@ -26,6 +27,7 @@ public class AccountController : Controller
         return View();
     }
 
+    // POST: /Account/Login
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginViewModel model)
@@ -42,6 +44,7 @@ public class AccountController : Controller
             return View(model);
         }
 
+        // Cr√©ation du cookie d'authentification avec claims (NameIdentifier, Name, Email, Role)
         var claims = new List<Claim>
         {
             new(ClaimTypes.NameIdentifier, user.Id.ToString()),
@@ -53,11 +56,14 @@ public class AccountController : Controller
 
         var identity = new ClaimsIdentity(claims, "CookieAuth");
         var principal = new ClaimsPrincipal(identity);
+        
+        // Cr√©ation du cookie d'authentification avec claims (NameIdentifier, Name, Email, Role)
         await HttpContext.SignInAsync("CookieAuth", principal);
 
         return RedirectBasedOnRole(user.Role.ToString());
     }
 
+    // GET: /Account/Register
     [HttpGet]
     public async Task<IActionResult> Register()
     {
@@ -68,6 +74,7 @@ public class AccountController : Controller
         return View(model);
     }
 
+    // POST: /Account/Register
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Register(RegisterViewModel model)
@@ -77,7 +84,7 @@ public class AccountController : Controller
 
         if (await _context.Users.AnyAsync(u => u.Email == model.Email))
         {
-            ViewBag.ErrorMessage = "Cet email est dÈj‡ utilisÈ.";
+            ViewBag.ErrorMessage = "Cet email est d√©j√† utilis√©.";
             return View(model);
         }
 
@@ -98,18 +105,11 @@ public class AccountController : Controller
         _context.Users.Add(user);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Compte crÈÈ avec succËs ! Connectez-vous.";
+        TempData["Success"] = "Compte cr√©√© avec succ√®s ! Connectez-vous.";
         return RedirectToAction(nameof(Login));
     }
 
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Logout()
-    {
-        await HttpContext.SignOutAsync("CookieAuth");
-        return RedirectToAction(nameof(Login));
-    }
-
+    // Attribut d'autorisation - redirige vers LoginPath si non authentifi√©
     [Authorize]
     [HttpGet]
     public async Task<IActionResult> Profile()
@@ -133,6 +133,7 @@ public class AccountController : Controller
         return View(model);
     }
 
+    // Attribut d'autorisation - redirige vers LoginPath si non authentifi√©
     [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -158,10 +159,22 @@ public class AccountController : Controller
         }
 
         await _context.SaveChangesAsync();
-        TempData["Success"] = "Profil mis ‡ jour avec succËs.";
+        TempData["Success"] = "Profil mis √† jour avec succ√®s.";
         return RedirectToAction(nameof(Profile));
     }
 
+    // POST: /Account/Logout
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Logout()
+    {
+        // Suppression du cookie d'authentification
+        await HttpContext.SignOutAsync("CookieAuth");
+        return RedirectToAction(nameof(Login));
+    }
+
+    // GET: /Account/AccessDenied
+    [HttpGet]
     public IActionResult AccessDenied()
     {
         return View();
@@ -172,8 +185,6 @@ public class AccountController : Controller
     private IActionResult RedirectBasedOnRole(string? role = null)
     {
         role ??= User.FindFirst(ClaimTypes.Role)?.Value;
-        return role == "Admin"
-            ? RedirectToAction("Dashboard", "Admin")
-            : RedirectToAction("Dashboard", "Home");
+        return role == "Admin" ? Redirect("/Admin/Dashboard") : Redirect("/Dashboard");
     }
 }

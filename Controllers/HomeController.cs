@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using System.Diagnostics;
 using gestion_de_document.Data;
 using gestion_de_document.Models;
 using gestion_de_document.ViewModels;
@@ -51,9 +52,17 @@ public class HomeController : Controller
         return View(model);
     }
 
+    public IActionResult Privacy()
+    {
+        return View();
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
-        return View();
+        return View(new ErrorViewModel
+        {
+            RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+        });
     }
 }

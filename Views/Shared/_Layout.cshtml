@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GestiDoc</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="d-flex" id="wrapper">
+            <!-- Sidebar -->
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <i class="fas fa-university"></i>
+                    <span class="sidebar-title">GestiDoc</span>
+                </div>
+                <hr class="sidebar-divider" />
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin" asp-action="Dashboard" class="sidebar-link">
+                        <i class="fas fa-tachometer-alt"></i><span>Dashboard</span>
+                    </a>
+                    <a asp-controller="Admin" asp-action="Users" class="sidebar-link">
+                        <i class="fas fa-users"></i><span>Utilisateurs</span>
+                    </a>
+                    <a asp-controller="Admin" asp-action="Requests" class="sidebar-link">
+                        <i class="fas fa-file-alt"></i><span>Demandes</span>
+                    </a>
+                    <a asp-controller="Admin" asp-action="DocumentTypes" class="sidebar-link">
+                        <i class="fas fa-folder-open"></i><span>Types de documents</span>
+                    </a>
+                    <a asp-controller="Admin" asp-action="Departements" class="sidebar-link">
+                        <i class="fas fa-building"></i><span>Départements</span>
+                    </a>
+                    <a asp-controller="Admin" asp-action="AcademicYears" class="sidebar-link">
+                        <i class="fas fa-calendar-alt"></i><span>Années académiques</span>
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Home" asp-action="Dashboard" class="sidebar-link">
+                        <i class="fas fa-tachometer-alt"></i><span>Dashboard</span>
+                    </a>
+                    <a href="/Requests/Create" class="sidebar-link">
+                        <i class="fas fa-plus-circle"></i><span>Nouvelle demande</span>
+                    </a>
+                    <a href="/Requests/MyRequests" class="sidebar-link">
+                        <i class="fas fa-list"></i><span>Mes demandes</span>
+                    </a>
+                }
+
+                <hr class="sidebar-divider" />
+                <a href="/Account/Profile" class="sidebar-link">
+                    <i class="fas fa-user-cog"></i><span>Mon profil</span>
+                </a>
+                <form method="post" asp-controller="Account" asp-action="Logout" class="d-inline">
+                    <button type="submit" class="sidebar-link btn-sidebar-logout">
+                        <i class="fas fa-sign-out-alt"></i><span>Déconnexion</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Page Content -->
+            <div id="page-content-wrapper">
+                <nav class="navbar navbar-light bg-white shadow-sm mb-4 topbar">
+                    <div class="container-fluid">
+                        <button class="btn btn-link" id="menu-toggle">
+                            <i class="fas fa-bars text-academic"></i>
+                        </button>
+                        <div class="d-flex align-items-center">
+                            <span class="me-3 text-muted small">
+                                <i class="fas fa-user-circle me-1"></i>
+                                @User.Identity?.Name
+                            </span>
+                            <span class="badge bg-academic">@User.FindFirst("Role")?.Value</span>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="container-fluid px-4">
+                    <main role="main">
+                        @RenderBody()
+                    </main>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="auth-wrapper">
+            @RenderBody()
+        </div>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

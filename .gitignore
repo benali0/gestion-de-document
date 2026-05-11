@@ -198,6 +198,23 @@ PublishScripts/
 *.snupkg
 # The packages folder can be ignored because of Package Restore
 **/[Pp]ackages/*
+
+# Local database (SQLite) and WAL/SHM sidecars
+*.db
+*.db-wal
+*.db-shm
+
+# Generated documents (PDF)
+wwwroot/documents/*.pdf
+
+# Kiro documentation folder
+.kiro/
+
+# Temporary/disabled files created during refactors
+*.disabled
+
+# Node lockfile (no package.json in this repo)
+package-lock.json
 # except build/, which is used as an MSBuild target.
 !**/[Pp]ackages/build/
 # Uncomment if necessary however generally it will be regenerated when needed

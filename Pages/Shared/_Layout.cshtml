@@ -22,28 +22,28 @@
 
                 @if (User.IsInRole("Admin"))
                 {
-                    <a href="/Admin/Dashboard" class="sidebar-link">
+                    <a asp-controller="Admin" asp-action="Dashboard" class="sidebar-link">
                         <i class="fas fa-tachometer-alt"></i><span>Dashboard</span>
                     </a>
-                    <a href="/Admin/Users" class="sidebar-link">
+                    <a asp-controller="Admin" asp-action="Users" class="sidebar-link">
                         <i class="fas fa-users"></i><span>Utilisateurs</span>
                     </a>
-                    <a href="/Admin/Requests" class="sidebar-link">
+                    <a asp-controller="Admin" asp-action="Requests" class="sidebar-link">
                         <i class="fas fa-file-alt"></i><span>Demandes</span>
                     </a>
-                    <a href="/Admin/DocumentTypes" class="sidebar-link">
+                    <a asp-controller="Admin" asp-action="DocumentTypes" class="sidebar-link">
                         <i class="fas fa-folder-open"></i><span>Types de documents</span>
                     </a>
-                    <a href="/Admin/Departements" class="sidebar-link">
+                    <a asp-controller="Admin" asp-action="Departements" class="sidebar-link">
                         <i class="fas fa-building"></i><span>Départements</span>
                     </a>
-                    <a href="/Admin/AcademicYears" class="sidebar-link">
+                    <a asp-controller="Admin" asp-action="AcademicYears" class="sidebar-link">
                         <i class="fas fa-calendar-alt"></i><span>Années académiques</span>
                     </a>
                 }
                 else
                 {
-                    <a href="/Dashboard" class="sidebar-link">
+                    <a asp-controller="Home" asp-action="Dashboard" class="sidebar-link">
                         <i class="fas fa-tachometer-alt"></i><span>Dashboard</span>
                     </a>
                     <a href="/Requests/Create" class="sidebar-link">
@@ -58,7 +58,7 @@
                 <a href="/Account/Profile" class="sidebar-link">
                     <i class="fas fa-user-cog"></i><span>Mon profil</span>
                 </a>
-                <form method="post" asp-page="/Account/Logout" class="d-inline">
+                <form method="post" asp-controller="Account" asp-action="Logout" class="d-inline">
                     <button type="submit" class="sidebar-link btn-sidebar-logout">
                         <i class="fas fa-sign-out-alt"></i><span>Déconnexion</span>
                     </button>

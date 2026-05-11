@@ -1,4 +1,3 @@
-@page
 @model gestion_de_document.Pages.Admin.UsersModel
 @{
     ViewData["Title"] = "Gestion des utilisateurs";
@@ -24,17 +23,17 @@
 <div class="content-card mb-3">
     <form method="get" class="row g-3 align-items-end">
         <div class="col-md-3">
-            <label class="form-label">Rôle</label>
+            <label class="form-label">Rï¿½le</label>
             <select asp-for="RoleFilter" class="form-select">
                 <option value="">Tous</option>
-                <option value="Student">Étudiant</option>
+                <option value="Student">ï¿½tudiant</option>
                 <option value="Teacher">Enseignant</option>
                 <option value="Admin">Admin</option>
             </select>
         </div>
         <div class="col-md-4">
             <label class="form-label">Recherche</label>
-            <input asp-for="SearchTerm" class="form-control" placeholder="Nom, prénom ou email..." />
+            <input asp-for="SearchTerm" class="form-control" placeholder="Nom, prï¿½nom ou email..." />
         </div>
         <div class="col-md-2">
             <button type="submit" class="btn btn-academic"><i class="fas fa-search me-1"></i>Filtrer</button>
@@ -49,8 +48,8 @@
                 <th>#</th>
                 <th>Nom complet</th>
                 <th>Email</th>
-                <th>Rôle</th>
-                <th>Département</th>
+                <th>Rï¿½le</th>
+                <th>Dï¿½partement</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -64,7 +63,7 @@
                     <td>
                         @if (user.Role == UserRole.Student)
                         {
-                            <span class="badge bg-primary">Étudiant</span>
+                            <span class="badge bg-primary">ï¿½tudiant</span>
                         }
                         else if (user.Role == UserRole.Teacher)
                         {
@@ -113,7 +112,7 @@
                             <input name="Nom" class="form-control" required />
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Prénom</label>
+                            <label class="form-label">Prï¿½nom</label>
                             <input name="Prenom" class="form-control" required />
                         </div>
                     </div>
@@ -122,18 +121,18 @@
                         <input name="Email" type="email" class="form-control" required />
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Rôle</label>
+                        <label class="form-label">Rï¿½le</label>
                         <select name="Role" class="form-select" required>
-                            <option value="Student">Étudiant</option>
+                            <option value="Student">ï¿½tudiant</option>
                             <option value="Teacher">Enseignant</option>
                             <option value="Admin">Admin</option>
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Département</label>
+                        <label class="form-label">Dï¿½partement</label>
                         <select name="DepartementId" class="form-select"
                                 asp-items="@(new SelectList(Model.Departements, "Id", "Name"))">
-                            <option value="">-- Sélectionner --</option>
+                            <option value="">-- Sï¿½lectionner --</option>
                         </select>
                     </div>
                     <div class="mb-3">

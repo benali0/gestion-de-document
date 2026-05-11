@@ -1,0 +1,84 @@
+@model gestion_de_document.ViewModels.AdminDepartementsViewModel
+@{
+    ViewData["Title"] = "Départements";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <h2><i class="fas fa-building me-2"></i>Départements</h2>
+    <button class="btn btn-academic" data-bs-toggle="modal" data-bs-target="#addModal">
+        <i class="fas fa-plus me-2"></i>Ajouter
+    </button>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success"><i class="fas fa-check-circle me-2"></i>@TempData["Success"]</div>
+}
+
+<div class="content-card">
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nom</th>
+                    <th>Utilisateurs</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dept in Model.DeptList)
+                {
+                    <tr>
+                        <td>@dept.Id</td>
+                        <td>@dept.Name</td>
+                        <td><span class="badge bg-academic">@dept.Users.Count</span></td>
+                        <td>
+                            @if (dept.IsActive)
+                            {
+                                <span class="badge-approved">Actif</span>
+                            }
+                            else
+                            {
+                                <span class="badge-rejected">Inactif</span>
+                            }
+                        </td>
+                        <td>
+                            <form method="post" asp-action="ToggleDepartement" asp-controller="Admin" class="d-inline">
+                                <input type="hidden" name="id" value="@dept.Id" />
+                                <button type="submit" class="btn btn-sm @(dept.IsActive ? "btn-outline-danger" : "btn-outline-success")">
+                                    @(dept.IsActive ? "Désactiver" : "Activer")
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add Modal -->
+<div class="modal fade" id="addModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-action="AddDepartement" asp-controller="Admin">
+                <div class="modal-header bg-academic text-white">
+                    <h5 class="modal-title">Ajouter un département</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Nom du département</label>
+                        <input name="Name" class="form-control" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-academic">Ajouter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

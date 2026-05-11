@@ -1,0 +1,150 @@
+@model gestion_de_document.ViewModels.AdminUsersViewModel
+@{
+    ViewData["Title"] = "Gestion des utilisateurs";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <h2><i class="fas fa-users me-2"></i>Gestion des utilisateurs</h2>
+    <button class="btn btn-academic" data-bs-toggle="modal" data-bs-target="#addUserModal">
+        <i class="fas fa-user-plus me-2"></i>Ajouter
+    </button>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success"><i class="fas fa-check-circle me-2"></i>@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger"><i class="fas fa-exclamation-circle me-2"></i>@TempData["Error"]</div>
+}
+
+<!-- Filter -->
+<div class="content-card mb-3">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label">Rôle</label>
+            <select asp-for="RoleFilter" class="form-select">
+                <option value="">Tous</option>
+                <option value="Student">Étudiant</option>
+                <option value="Teacher">Enseignant</option>
+                <option value="Admin">Admin</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Recherche</label>
+            <input asp-for="SearchTerm" class="form-control" placeholder="Nom, prénom ou email..." />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-academic"><i class="fas fa-search me-1"></i>Filtrer</button>
+        </div>
+    </form>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-custom">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nom complet</th>
+                <th>Email</th>
+                <th>Rôle</th>
+                <th>Département</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.UsersList)
+            {
+                <tr>
+                    <td>@user.Id</td>
+                    <td>@user.Prenom @user.Nom</td>
+                    <td>@user.Email</td>
+                    <td>
+                        @if (user.Role == UserRole.Student)
+                        {
+                            <span class="badge bg-primary">Étudiant</span>
+                        }
+                        else if (user.Role == UserRole.Teacher)
+                        {
+                            <span class="badge bg-info">Enseignant</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-dark">Admin</span>
+                        }
+                    </td>
+                    <td>@(user.Departement?.Name ?? "-")</td>
+                    <td>
+                        <a href="/Admin/EditUser?id=@user.Id" class="btn btn-sm btn-outline-academic">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        @if (user.Id != 1)
+                        {
+                            <form method="post" asp-action="DeleteUser" asp-controller="Admin" class="d-inline"
+                                  onsubmit="return confirm('Supprimer cet utilisateur ?')">
+                                <input type="hidden" name="userId" value="@user.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Add User Modal -->
+<div class="modal fade" id="addUserModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-action="AddUser" asp-controller="Admin">
+                <div class="modal-header bg-academic text-white">
+                    <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>Ajouter un utilisateur</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nom</label>
+                            <input name="Nom" class="form-control" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Prénom</label>
+                            <input name="Prenom" class="form-control" required />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input name="Email" type="email" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Rôle</label>
+                        <select name="Role" class="form-select" required>
+                            <option value="Student">Étudiant</option>
+                            <option value="Teacher">Enseignant</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Département</label>
+                        <select name="DepartementId" class="form-select"
+                                asp-items="@(new SelectList(Model.Departements, "Id", "Name"))">
+                            <option value="">-- Sélectionner --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mot de passe</label>
+                        <input name="Password" type="password" class="form-control" required minlength="6" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-academic">Ajouter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

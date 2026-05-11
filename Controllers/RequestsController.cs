@@ -1,4 +1,4 @@
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using gestion_de_document.Data;
 using gestion_de_document.Models;
 using gestion_de_document.ViewModels;
@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace gestion_de_document.Controllers;
 
+// Toutes les actions nécessitent une authentification
 [Authorize]
 public class RequestsController : Controller
 {
@@ -41,7 +42,7 @@ public class RequestsController : Controller
 
         if (documentTypeId <= 0)
         {
-            TempData["Error"] = "Veuillez s�lectionner un type de document.";
+            TempData["Error"] = "Veuillez sélectionner un type de document.";
             return RedirectToAction(nameof(Create));
         }
 
@@ -50,7 +51,8 @@ public class RequestsController : Controller
 
         if (existingPending)
         {
-            TempData["Error"] = "Vous avez d�j� une demande en attente pour ce type de document.";
+            // Règle métier: un utilisateur ne peut pas avoir 2 demandes "Pending" pour le même type.
+            TempData["Error"] = "Vous avez déjà une demande en attente pour ce type de document.";
             return RedirectToAction(nameof(Create));
         }
 
@@ -60,13 +62,14 @@ public class RequestsController : Controller
             DocumentTypeId = documentTypeId,
             Status = RequestStatus.Pending,
             DateRequest = DateTime.Now,
+            // Format VER-XXXXXXXX (8 caractères majuscules)
             VerificationCode = $"VER-{Guid.NewGuid().ToString()[..8].ToUpper()}"
         };
 
         _context.DocumentRequests.Add(request);
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Votre demande a �t� soumise avec succ�s !";
+        TempData["Success"] = "Votre demande a été soumise avec succès !";
         return RedirectToAction(nameof(MyRequests));
     }
 
